@@ -1,4 +1,4 @@
-# PUBG 경기 리플레이
+# PUBG · 지도에서 다시 보는 경기 동선과 자기장
 
 **2021년 · PHP · Laravel 8 · JavaScript · 보관된 프로젝트**
 
