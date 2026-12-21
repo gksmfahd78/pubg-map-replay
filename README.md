@@ -1,21 +1,17 @@
-# PUBG Reply
+# PUBG 경기 리플레이
 
-Legacy PHP project related to PUBG community, reply, or web workflow experiments.
+**2021년 · PHP · Laravel 8 · JavaScript · 보관된 프로젝트**
 
-## Status
+배틀그라운드 경기에서 우리 팀이 언제 자기장 밖으로 밀려났는지, 그때 다른 팀은 어디에 있었는지 지도에서 다시 보는 웹 프로젝트입니다. 경기 중에 기록된 이벤트를 시간순으로 재구성합니다.
 
-This repository is archived and no longer maintained. It is preserved as old project history.
+## 기록이 지도 위 움직임이 되기까지
 
-## Tech Stack
+1. [PathProvider.php](app/Classes/PathProvider.php)가 경기 기록에서 플레이어 위치, 자기장, 보급품 착지, 공격과 총기 피해 이벤트를 나눕니다.
+2. [ReplayProvider.php](app/Classes/ReplayProvider.php)는 정리한 결과를 경기 ID별 JSON으로 저장합니다. 같은 경기를 다시 열면 이미 계산한 경로를 읽습니다.
+3. [replay.js](public/js/replay.js)가 게임 안의 좌표를 지도 픽셀로 변환하고 Konva로 플레이어와 원을 그립니다. 재생을 멈추거나 속도를 바꿔 특정 구간을 살펴볼 수 있습니다.
 
-- PHP
+## 같은 경기, 다른 시점
 
-## Notes
+두 사람이 같은 경기를 열어도 각자 찾는 팀은 다릅니다. 그래서 경기 경로는 경기 ID로 저장하고, 초록색으로 강조할 팀은 불러온 뒤 검색한 플레이어의 팀 ID로 정합니다. 이 두 단계의 경계가 `getReplay`에 드러납니다.
 
-- This code may rely on old server configuration or outdated dependencies.
-- It is not maintained as a current public service.
-- Review configuration and environment assumptions before attempting to run it.
-
-## Archive Reason
-
-The repository is retained as historical web/PHP project work while the active profile remains focused on newer AI, full-stack, and tooling projects.
+당시 [PHP와 프레임워크 버전](composer.json), 외부 경기 데이터 형식과 서버 저장소 설정에 의존합니다. 현재는 유지보수를 종료했으며 과거 경기 시각화 구조를 참고할 수 있도록 남겨 두었습니다.
